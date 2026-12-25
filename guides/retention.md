@@ -1,18 +1,10 @@
-# Restic Retention Policies
+# Restic retention on ServerCrate vaults
 
-## Recommended for daily backups
+The key on your servers is append-only: it can back up and restore, but it cannot delete. `restic forget --prune` therefore needs your separate **cleanup key**, used from one trusted machine and never from the hosts you back up.
 
-    restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --keep-yearly 5 --prune
+    restic -r rest:https://maint:<maintenance-key>@<vault-id>-maint.vault.servercrate.net/ \
+      forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
 
-This keeps last 7 daily, 4 weekly, 12 monthly, 5 yearly snapshots.
+Add `--dry-run` first to see what would go. Restic groups snapshots by host and paths; add `--group-by host` when the list of paths changes between runs.
 
-## ServerCrate plan retention windows
-
-| Plan | Max retention |
-|------|--------------|
-| Free | 7 days |
-| Starter | 30 days |
-| Standard | 60 days |
-| Pro | 90 days |
-
-Snapshots older than your plan window are auto-removed at the start of each billing cycle.
+The full guide, with examples per host and tag: https://servercrate.net/restic-retention-policy/

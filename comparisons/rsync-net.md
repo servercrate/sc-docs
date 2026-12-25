@@ -1,15 +1,17 @@
-# ServerCrate vs rsync.net
+# ServerCrate and rsync.net
 
-| Feature | ServerCrate | rsync.net |
-|---------|-------------|-----------|
-| Backend | Restic over SFTP | Generic SFTP/rsync/SSH |
-| Encryption | Client-side (zero-knowledge) | Optional client-side |
-| 100 GB price | $5/mo | ~$1.50/mo borg-special |
-| 1 TB price | $29/mo | ~$15/mo borg-special |
-| Compliance | None today | HIPAA, FINRA, GDPR addons |
-| Snapshot UI | Customer portal | CLI via Borg/Restic |
-| Bitcoin | Yes | No |
+Checked December 24, 2026. The current comparison is at https://servercrate.net/rsync-net-alternative/.
 
-**Pick ServerCrate if:** you want a Restic-native portal experience and don't need compliance attestations.
+| | ServerCrate | rsync.net |
+|---|---|---|
+| Access | Restic REST over HTTPS; Borg over SSH | SSH, SFTP, rsync |
+| Tools | Restic vaults and Borg repositories | Restic, Borg, rclone, rsync, plain SSH |
+| Storage | ZFS | ZFS |
+| Storage snapshots | Daily, kept 14 days | 7 daily on standard accounts; none on discounted Borg and Restic accounts |
+| 1 TB, yearly | $90, or $9 a month | $120 on a discounted Borg or Restic account |
+| Egress charges | None | None |
+| Free plan | 10 GB Restic vault | None |
 
-**Pick rsync.net if:** you need HIPAA/FINRA-grade attestations, max-cheap storage, or already have rsync tooling.
+**Pick ServerCrate if** you want a Restic endpoint with a portal, a free tier, or flat monthly pricing.
+
+**Pick rsync.net if** you want a general Unix storage account, more than one region, or two decades of track record. Between 250 and 750 GB it also costs less.
